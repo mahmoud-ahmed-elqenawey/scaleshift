@@ -2185,7 +2185,7 @@ function ReferenceTrust({ content }: { content: SiteContent }) {
   const creatorTrack = [...creatorCards, ...creatorCards];
 
   return (
-    <ReferenceBand id="work" tone="dark" className="reference-trust">
+    <ReferenceBand tone="dark" className="reference-trust">
       <Reveal className="reference-wrap reference-trust-inner">
         <p className="reference-trust-label">
           <span>{content.isRtl ? "موثوق من" : "Trusted by"}</span>
@@ -2358,7 +2358,7 @@ function ReferenceSelectedWork() {
   const videos = [...selectedWorkVideos, ...selectedWorkVideos];
 
   return (
-    <ReferenceBand tone="dark" className="reference-work-section">
+    <ReferenceBand id="work" tone="dark" className="reference-work-section">
       <div className="reference-wrap">
         <ReferenceSectionHeading
           title="Selected Work"
