@@ -2005,8 +2005,7 @@ body {
   border-radius: 999px;
 }
 
-.framework-process.reference-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 72rem; }
-.framework-process .reference-step:nth-child(3n) .reference-step-connector { display: none; }
+.framework-process.reference-timeline { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 100%; }
 
 .framework-process-preview {
   position: relative;
@@ -2283,7 +2282,6 @@ body {
 @media (max-width: 1024px) {
   .framework-process-preview { height: 10rem; }
   .framework-process.reference-timeline { grid-template-columns: minmax(0, 1fr); max-width: 32rem; }
-  .framework-process .reference-step:nth-child(3n) .reference-step-connector { display: block; }
   .framework-publish-grid { grid-template-columns: minmax(0, 1fr); }
   .funnel-stage {
     width: 100%;
