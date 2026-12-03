@@ -6,7 +6,6 @@ import { ReelDialog } from "@/components/reel-dialog";
 import { ClientStories } from "@/components/client-stories";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
-import { RetentionMachine } from "@/components/retention-machine";
 import { resultScreenshots } from "@/lib/result-screenshots";
 import { byOrder, fallbackHeroReels, fallbackWorkReels, toReel, type HeroReel, type HeroVideo, type VideoSection } from "@/lib/hero-videos";
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Play, X } from "lucide-react";
@@ -2618,7 +2617,6 @@ export function HomePage({ content = englishContent }: { content?: SiteContent }
       </section>
 
       <ReferenceTrust content={content} />
-      <RetentionMachine isRtl={content.isRtl} />
       <ReferenceFramework content={content} />
       <ReferenceNumbers content={content} />
       <ReferenceClientFeedback content={content} />
