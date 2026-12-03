@@ -2548,9 +2548,11 @@ function FunnelStageVisual({ index }: { index: number }) {
   if (index === 0) {
     return (
       <div className="funnel-chips">
-        <span>Hook A</span>
-        <span className="is-win">Hook B</span>
-        <span>Hook C</span>
+        {["Hook A", "Hook B", "Hook C"].map((label, i) => (
+          <span className="funnel-chip-test" key={label} style={{ "--chip-index": i } as CSSProperties}>
+            {label}
+          </span>
+        ))}
       </div>
     );
   }

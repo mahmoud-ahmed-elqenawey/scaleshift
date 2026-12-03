@@ -2313,7 +2313,7 @@ body {
 .funnel-chips { display: flex; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; }
 .funnel-chips span { padding: 0.45rem 0.8rem; background: var(--brand-white); border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 999px; }
 .funnel-chips span.is-win { color: var(--brand-white); background: var(--brand-red); border-color: transparent; }
-.funnel-chips:not(.is-formula) span.is-win { animation: funnel-win 5s infinite both; }
+.funnel-chips span.funnel-chip-test { animation: funnel-hook-test 4.5s calc(var(--chip-index) * 1.5s) infinite; }
 .funnel-chips.is-formula { align-items: center; gap: 0.5rem; }
 .funnel-chips.is-formula span.is-win { animation: funnel-pulse 2.4s infinite; }
 .funnel-bars { display: flex; gap: 0.4rem; }
@@ -2329,10 +2329,9 @@ body {
 .funnel-stage.is-final .funnel-bars i { border-color: var(--brand-white); }
 .funnel-sparkline .funnel-sparkline-line { animation: funnel-draw 3s ease-out infinite both; }
 
-@keyframes funnel-win {
-  0%, 30% { background: var(--brand-white); color: var(--brand-black); border-color: rgba(0, 0, 0, 0.12); }
-  40%, 90% { background: var(--brand-red); color: var(--brand-white); border-color: transparent; }
-  100% { background: var(--brand-white); color: var(--brand-black); }
+@keyframes funnel-hook-test {
+  0%, 24% { background: var(--brand-red); color: var(--brand-white); border-color: transparent; }
+  33%, 100% { background: var(--brand-white); color: var(--brand-black); border-color: rgba(0, 0, 0, 0.12); }
 }
 @keyframes funnel-pulse {
   50% { transform: scale(1.08); }
@@ -2348,6 +2347,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .funnel-chips span.is-win,
+  .funnel-chips span.funnel-chip-test,
   .funnel-bars i,
   .funnel-sparkline .funnel-sparkline-line {
     animation: none;
