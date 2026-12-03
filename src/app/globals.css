@@ -2005,11 +2005,16 @@ body {
   border-radius: 999px;
 }
 
-.framework-process.reference-timeline { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 100%; }
+.framework-process.reference-timeline {
+  --step-gap: clamp(1rem, 1.7vw, 1.4rem);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: min(94vw, 86rem);
+  max-width: none;
+}
 
 .framework-process-preview {
   position: relative;
-  height: 11.5rem;
+  height: 12.5rem;
   padding: 0.9rem 1rem;
   overflow: hidden;
   background: var(--brand-off-white);
