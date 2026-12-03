@@ -2438,7 +2438,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
         />
         <div className="growth-funnel">
           {content.framework.funnel.stages.map((stage, index) => (
-            <Reveal key={stage.title} delay={index * 0.08}>
+            <Reveal key={stage.title} delay={index * 0.45}>
               <article
                 className={`funnel-stage${index === content.framework.funnel.stages.length - 1 ? " is-final" : ""}`}
                 style={{ "--stage-index": index } as CSSProperties}
