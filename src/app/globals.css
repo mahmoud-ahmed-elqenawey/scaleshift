@@ -2116,8 +2116,44 @@ body {
 .process-identity-row { display: flex; align-items: center; gap: 0.4rem; }
 .process-swatch { width: 1.3rem; aspect-ratio: 1; border-radius: 50%; background: var(--brand-red); }
 .process-swatch.is-brand { background: var(--brand-red); }
+.framework-process.is-running .process-swatch {
+  animation-name: process-swatch-pick;
+  animation-duration: 4.8s;
+  animation-iteration-count: infinite;
+}
+.process-swatch:nth-child(1) { animation-delay: 0s; }
+.process-swatch:nth-child(2) { animation-delay: 1.2s; }
+.process-swatch:nth-child(3) { animation-delay: 2.4s; }
+.process-swatch:nth-child(4) { animation-delay: 3.6s; }
+@keyframes process-swatch-pick {
+  0%, 8% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+  14%, 22% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-red) 45%, transparent); transform: scale(1.14); }
+  30%, 100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+}
 .process-font-sample { font-size: 1.3rem; font-weight: 900; line-height: 1; color: var(--brand-black); }
-.process-font-label { font-size: 0.7rem; color: var(--brand-black); opacity: 0.6; }
+.process-font-label {
+  --highlight-edge: 0%;
+  padding: 0.05rem 0.2rem;
+  font-size: 0.7rem;
+  color: var(--brand-black);
+  opacity: 0.6;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--brand-red) 16%, transparent),
+    color-mix(in srgb, var(--brand-red) 16%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: var(--highlight-edge) 0%;
+  border-radius: 0.2rem;
+}
+[dir="rtl"] .process-font-label { --highlight-edge: 100%; }
+.framework-process.is-running .process-font-label {
+  animation-name: process-highlight;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
 .process-style-row { display: flex; gap: 0.6rem; align-items: center; flex: 1; min-height: 0; }
 .process-style-clip {
   position: relative;
@@ -2151,6 +2187,14 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 999px;
 }
+.framework-process.is-running .process-style-tags li {
+  animation-name: funnel-pulse;
+  animation-duration: 3.6s;
+  animation-iteration-count: infinite;
+}
+.process-style-tags li:nth-child(1) { animation-delay: 0s; }
+.process-style-tags li:nth-child(2) { animation-delay: 0.4s; }
+.process-style-tags li:nth-child(3) { animation-delay: 0.8s; }
 
 /* step 3: script */
 .process-script { display: flex; flex-direction: column; gap: 0.3rem; height: 100%; }
@@ -2395,6 +2439,9 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .process-dashline,
+  .process-swatch,
+  .process-font-label,
+  .process-style-tags li,
   .process-script p,
   .process-render-live::before,
   .process-render-bar i b {
