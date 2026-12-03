@@ -8,7 +8,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { resultScreenshots } from "@/lib/result-screenshots";
 import { byOrder, fallbackHeroReels, fallbackWorkReels, toReel, type HeroReel, type HeroVideo, type VideoSection } from "@/lib/hero-videos";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Heart, MessageCircle, Play, Send, Share2, TrendingUp, User, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Heart, MessageCircle, Play, Send, Share2, User, X } from "lucide-react";
 import {
   motion,
   useReducedMotion,
@@ -2571,7 +2571,20 @@ function FunnelStageVisual({ index }: { index: number }) {
       </div>
     );
   }
-  return <TrendingUp size={34} aria-hidden="true" />;
+  return (
+    <svg className="funnel-sparkline" width="84" height="48" viewBox="0 0 84 48" fill="none" aria-hidden="true">
+      <path
+        className="funnel-sparkline-line"
+        d="M2 44 L22 32 L38 36 L58 18 L82 4"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray="110"
+      />
+      <path d="M72 4h10v10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 function ReferenceNumbers({ content }: { content: SiteContent }) {
