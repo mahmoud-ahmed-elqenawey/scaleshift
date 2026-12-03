@@ -2342,8 +2342,8 @@ body {
   100% { opacity: 0; }
 }
 @keyframes funnel-draw {
-  0% { stroke-dashoffset: 110; }
-  50%, 100% { stroke-dashoffset: 0; }
+  0% { stroke-dashoffset: 130; }
+  60%, 100% { stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .funnel-chips span.is-win,

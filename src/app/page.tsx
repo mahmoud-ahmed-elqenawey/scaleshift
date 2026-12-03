@@ -2577,14 +2577,13 @@ function FunnelStageVisual({ index }: { index: number }) {
     <svg className="funnel-sparkline" width="84" height="48" viewBox="0 0 84 48" fill="none" aria-hidden="true">
       <path
         className="funnel-sparkline-line"
-        d="M2 44 L22 32 L38 36 L58 18 L82 4"
+        d="M2 44 L22 32 L38 36 L58 18 L82 4 L72 4 L82 4 L82 14"
         stroke="currentColor"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeDasharray="110"
+        strokeDasharray="130"
       />
-      <path d="M72 4h10v10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
