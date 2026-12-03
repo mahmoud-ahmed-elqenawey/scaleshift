@@ -2007,14 +2007,16 @@ body {
 
 .framework-process.reference-timeline {
   --step-gap: clamp(1rem, 1.7vw, 1.4rem);
+  --row-width: min(92vw, 92rem);
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  width: min(94vw, 86rem);
+  width: var(--row-width);
   max-width: none;
+  margin-inline: calc((100% - var(--row-width)) / 2);
 }
 
 .framework-process-preview {
   position: relative;
-  height: 12.5rem;
+  height: 13.5rem;
   padding: 0.9rem 1rem;
   overflow: hidden;
   background: var(--brand-off-white);
@@ -2143,9 +2145,9 @@ body {
 .process-track { display: flex; gap: 0.3rem; }
 .process-clip {
   flex: 1;
-  padding: 0.4rem 0.5rem;
+  padding: 0.4rem 0.4rem;
   overflow: hidden;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   color: var(--brand-black);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2169,12 +2171,12 @@ body {
 .framework-process.is-running .process-render-live::before { animation: process-blink 1s infinite; }
 @keyframes process-blink { 50% { opacity: 0.2; } }
 .process-render-bar { display: flex; align-items: center; gap: 0.5rem; font-size: 0.66rem; color: var(--brand-black); }
-.process-render-bar span { flex: none; width: 5.2rem; opacity: 0.75; }
+.process-render-bar span { flex: none; width: 6.8rem; opacity: 0.75; white-space: nowrap; }
 .process-render-bar i { flex: 1; display: block; height: 0.3rem; overflow: hidden; background: rgba(0, 0, 0, 0.08); border-radius: 999px; }
 .process-render-bar i b { display: block; width: 0; height: 100%; background: var(--brand-red); border-radius: 999px; }
 .framework-process.is-running .process-render-bar i b { animation: process-fill 7s infinite both; animation-delay: calc(var(--bar-index) * 0.6s); }
 @keyframes process-fill { 0% { width: 0; } 40%, 90% { width: 100%; } 100% { width: 0; } }
-.process-pill.is-end { position: absolute; bottom: 0.9rem; inset-inline-end: 0.9rem; }
+.process-pill.is-end { margin-top: auto; }
 
 /* publish CTA */
 .framework-publish {
@@ -2285,7 +2287,6 @@ body {
 .funnel-stage.is-final .funnel-bars i { border-color: var(--brand-white); }
 
 @media (max-width: 1024px) {
-  .framework-process-preview { height: 10rem; }
   .framework-process.reference-timeline { grid-template-columns: minmax(0, 1fr); max-width: 32rem; }
   .framework-publish-grid { grid-template-columns: minmax(0, 1fr); }
   .funnel-stage {
