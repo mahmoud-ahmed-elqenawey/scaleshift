@@ -2269,6 +2269,8 @@ body {
 /* growth funnel */
 .growth-funnel-wrap { margin-top: clamp(4rem, 8vw, 6.5rem); }
 .growth-funnel {
+  --funnel-width-0: min(64rem, 94vw);
+  --funnel-step: calc(var(--funnel-width-0) * 0.15625);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2277,17 +2279,17 @@ body {
 .funnel-stage {
   position: relative;
   box-sizing: border-box;
-  width: calc(100% - var(--stage-index) * 7%);
-  max-width: 64rem;
+  width: calc(var(--funnel-width-0) - var(--stage-index) * var(--funnel-step));
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
-  padding: clamp(1.2rem, 3vw, 1.8rem) clamp(2.2rem, 6vw, 4.5rem);
+  padding-block: clamp(1.2rem, 3vw, 1.8rem);
+  padding-inline: calc(var(--funnel-step) / 2 + clamp(0.9rem, 2vw, 1.5rem));
   color: var(--brand-black);
-  background: color-mix(in srgb, var(--brand-red) calc(var(--stage-index) * 4%), var(--brand-white));
-  clip-path: polygon(0 0, 100% 0, calc(100% - 4.5rem) 100%, 4.5rem 100%);
+  background: color-mix(in srgb, var(--brand-red) calc(var(--stage-index) * 11%), var(--brand-white));
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--funnel-step) / 2) 100%, calc(var(--funnel-step) / 2) 100%);
 }
-[dir="rtl"] .funnel-stage { clip-path: polygon(4.5rem 0, calc(100% - 4.5rem) 0, 100% 100%, 0 100%); }
 .funnel-stage.is-final {
   color: var(--brand-white);
   background: var(--brand-red);
