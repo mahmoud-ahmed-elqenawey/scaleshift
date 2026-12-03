@@ -8,7 +8,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { resultScreenshots } from "@/lib/result-screenshots";
 import { byOrder, fallbackHeroReels, fallbackWorkReels, toReel, type HeroReel, type HeroVideo, type VideoSection } from "@/lib/hero-videos";
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Play, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Heart, MessageCircle, Play, Send, Share2, TrendingUp, User, X } from "lucide-react";
 import {
   motion,
   useReducedMotion,
@@ -439,6 +439,59 @@ export const englishContent = {
         video: frameworkVideos.watchTime,
       },
     ],
+    process: [
+      {
+        title: "Client Onboarding",
+        text: "Your brand, offer, audience and the goal of the video.",
+      },
+      {
+        title: "Building a Personal Visual Identity",
+        text: "Your colors, fonts and editing style, so every video looks like you.",
+      },
+      {
+        title: "Script Review",
+        text: "Every line audited and fixed before a single cut.",
+      },
+      {
+        title: "Story Building",
+        text: "Built inside the timeline: cut what drags, add what pulls.",
+        tags: ["Audience type", "Target audience", "Video goal"],
+      },
+      {
+        title: "Retention Editing System™",
+        text: "Our in-house machine runs the full process on the story.",
+      },
+    ],
+    published: {
+      title: "Published on Social Media",
+      ctaHeadline: "High retention. Longer watch time.",
+      ctaText:
+        "Videos that pull viewers into the story and keep them there, because every stage before the post was built for it.",
+      ctaButton: "Start your project",
+    },
+    funnel: {
+      badge: "After Publishing",
+      headline: "The Growth",
+      highlight: "Funnel™",
+      stages: [
+        {
+          title: "Testing Phase",
+          text: "We test hooks, formats and angles to see what your audience actually watches.",
+        },
+        {
+          title: "Building a Win Formula",
+          text: "What held attention gets locked into one repeatable formula.",
+        },
+        {
+          title: "Repetition",
+          text: "The formula runs on every new video, sharper with each post.",
+        },
+        {
+          title: "Results",
+          text: "Higher retention, longer watch time, steady growth.",
+        },
+      ],
+    },
   },
   creatorProfiles: {
     badge: "Trusted By",
@@ -836,6 +889,59 @@ export const arabicContent = {
         video: frameworkVideos.watchTime,
       },
     ],
+    process: [
+      {
+        title: "استقبال العميل",
+        text: "بنجمع البراند بتاعك، العرض، الجمهور المستهدف، وهدف الفيديو.",
+      },
+      {
+        title: "بناء هوية بصرية شخصية",
+        text: "الألوان، الخطوط، وأسلوب المونتاج بتاعك، عشان كل فيديو يبقى شكله انت.",
+      },
+      {
+        title: "مراجعة السكريبت",
+        text: "كل سطر بيتراجع ويتظبط قبل أي Cut.",
+      },
+      {
+        title: "بناء القصة",
+        text: "بتتبني جوه التايم لاين: بنشيل اللي بيمل وبنضيف اللي بيشد.",
+        tags: ["نوع الجمهور", "الجمهور المستهدف", "هدف الفيديو"],
+      },
+      {
+        title: "Retention Editing System™",
+        text: "الماكينة بتاعتنا بتشغل النظام كامل على القصة.",
+      },
+    ],
+    published: {
+      title: "النشر على السوشيال ميديا",
+      ctaHeadline: "احتفاظ أعلى. وقت مشاهدة أطول.",
+      ctaText:
+        "فيديوهات بتشد المشاهد جوه القصة وتخليه يفضل متابع، لأن كل مرحلة قبل النشر كانت متظبطة عشان كده.",
+      ctaButton: "ابدأ مشروعك",
+    },
+    funnel: {
+      badge: "بعد النشر",
+      headline: "The Growth",
+      highlight: "Funnel™",
+      stages: [
+        {
+          title: "مرحلة الاختبار",
+          text: "بنجرب هووكات وفورمات وزوايا مختلفة عشان نعرف جمهورك بيتفاعل مع ايه فعلا.",
+        },
+        {
+          title: "بناء فورمولا ناجحة",
+          text: "اللي بيشد الانتباه بيتقفل جوه فورمولا واحدة قابلة للتكرار.",
+        },
+        {
+          title: "التكرار",
+          text: "الفورمولا بتتطبق على كل فيديو جديد، وبتبقى أدق مع كل بوست.",
+        },
+        {
+          title: "النتائج",
+          text: "احتفاظ أعلى، وقت مشاهدة أطول، ونمو ثابت.",
+        },
+      ],
+    },
   },
   creatorProfiles: {
     badge: "بنشتغل مع مين",
@@ -2249,38 +2355,223 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
           }
         />
         <motion.div
-          className={`reference-timeline${started ? " is-running" : ""}${shouldReduceMotion ? " is-reduced" : ""}`}
+          className={`reference-timeline framework-process${started ? " is-running" : ""}${shouldReduceMotion ? " is-reduced" : ""}`}
           onViewportEnter={() => setStarted(true)}
           onViewportLeave={() => setStarted(false)}
           viewport={{ amount: 0.08 }}
         >
-          {content.framework.steps.map((step, index) => (
+          {content.framework.process.map((step, index) => (
             <article
               key={step.title}
               className="reference-step"
               style={{ "--step-index": index } as CSSProperties}
             >
               <span className="reference-step-number">{String(index + 1).padStart(2, "0")}</span>
-              {index < content.framework.steps.length - 1 && (
+              {index < content.framework.process.length - 1 && (
                 <span className="reference-step-connector" aria-hidden="true">
                   <span className="reference-step-fill" />
                   <ArrowRight className="reference-step-arrow" size={16} />
                 </span>
               )}
-              <div className="reference-step-content">
-              <ViewportVideo
-                className="reference-step-video"
-                src={step.video}
-                aria-label={step.title}
-              />
-              <h3>{step.title}</h3>
+              <div className="reference-step-content is-process">
+                <div className="framework-process-preview" aria-hidden="true">
+                  <FrameworkProcessPreview index={index} />
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                {step.tags && (
+                  <ul className="framework-process-tags">
+                    {step.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </article>
           ))}
         </motion.div>
+
+        <div className="framework-publish">
+          <span className="framework-publish-pill">
+            <ArrowUpRight size={16} aria-hidden="true" />
+            Export
+          </span>
+          <ArrowDown className="framework-publish-arrow" size={22} aria-hidden="true" />
+          <div className="framework-publish-title">
+            <span className="reference-step-number framework-publish-number">06</span>
+            <h3>{content.framework.published.title}</h3>
+          </div>
+          <ArrowDown className="framework-publish-arrow" size={22} aria-hidden="true" />
+          <div className="framework-publish-grid">
+            <div className="framework-ig-card" aria-hidden="true">
+              <div className="framework-ig-head">
+                <span className="framework-ig-avatar" />
+                <span dir="ltr">[@yourclient]</span>
+              </div>
+              <div className="framework-ig-cover">[Reel cover / video]</div>
+              <div className="framework-ig-actions">
+                <Heart size={20} aria-hidden="true" />
+                <MessageCircle size={20} aria-hidden="true" />
+                <Share2 size={20} aria-hidden="true" />
+              </div>
+            </div>
+            <div className="framework-publish-copy">
+              <h4>{content.framework.published.ctaHeadline}</h4>
+              <p>{content.framework.published.ctaText}</p>
+              <ButtonLink href="#contact" rtl={content.isRtl}>
+                {content.framework.published.ctaButton}
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="reference-wrap growth-funnel-wrap">
+        <ReferenceSectionHeading
+          badge={content.framework.funnel.badge}
+          title={
+            <>
+              {content.framework.funnel.headline}{" "}
+              <span className="reference-title-ink">{content.framework.funnel.highlight}</span>
+            </>
+          }
+        />
+        <div className="growth-funnel">
+          {content.framework.funnel.stages.map((stage, index) => (
+            <Reveal key={stage.title} delay={index * 0.08}>
+              <article
+                className={`funnel-stage${index === content.framework.funnel.stages.length - 1 ? " is-final" : ""}`}
+                style={{ "--stage-index": index } as CSSProperties}
+              >
+                <span className="funnel-stage-number">{String(index + 1).padStart(2, "0")}</span>
+                <div className="funnel-stage-body">
+                  <h4>{stage.title}</h4>
+                  <p>{stage.text}</p>
+                </div>
+                <div className="funnel-stage-visual" aria-hidden="true">
+                  <FunnelStageVisual index={index} />
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </ReferenceBand>
   );
+}
+
+function FrameworkProcessPreview({ index }: { index: number }) {
+  if (index === 0) {
+    return (
+      <div className="process-onboarding">
+        <span className="process-avatar"><User size={20} aria-hidden="true" /></span>
+        <span className="process-dashline" />
+        <span className="process-avatar is-brand"><Send size={16} aria-hidden="true" /></span>
+        <span className="process-bubble">Here&apos;s our brand, audience &amp; goal</span>
+        <span className="process-pill"><Check size={12} aria-hidden="true" />Brief locked</span>
+      </div>
+    );
+  }
+  if (index === 1) {
+    return (
+      <div className="process-identity">
+        <div className="process-identity-row">
+          <span className="process-swatch" style={{ background: "#141010" }} />
+          <span className="process-swatch is-brand" />
+          <span className="process-swatch" style={{ background: "#f7d3d7" }} />
+          <span className="process-swatch" style={{ background: "#fff", border: "1px solid #e2d3d4" }} />
+        </div>
+        <div className="process-identity-row">
+          <span className="process-font-sample">Aa</span>
+          <span className="process-font-label">Archivo · Inter</span>
+        </div>
+        <div className="process-style-row">
+          <span className="process-style-clip">
+            <User size={22} aria-hidden="true" />
+            <em>STOP SCROLL</em>
+          </span>
+          <ul className="process-style-tags">
+            <li>Punch zooms</li>
+            <li>Fast cuts</li>
+            <li>Bold captions</li>
+          </ul>
+        </div>
+      </div>
+    );
+  }
+  if (index === 2) {
+    return (
+      <div className="process-script">
+        <span className="process-script-head">script_v1.doc · In review</span>
+        <p>HOOK — Most videos lose you in 3 seconds.</p>
+        <p>PROBLEM — Viewers scroll before the point.</p>
+        <p>STORY — Here&apos;s how we fixed it.</p>
+        <p>CTA — Follow for part two.</p>
+        <span className="process-pill is-corner"><Check size={12} aria-hidden="true" /></span>
+      </div>
+    );
+  }
+  if (index === 3) {
+    return (
+      <div className="process-timeline">
+        <div className="process-track">
+          <span className="process-clip is-ghost">Intro</span>
+          <span className="process-clip is-new">+ B-roll</span>
+        </div>
+        <div className="process-track">
+          <span className="process-clip">Hook</span>
+          <span className="process-clip">Story</span>
+          <span className="process-clip">Payoff</span>
+        </div>
+        <span className="process-waveform" />
+      </div>
+    );
+  }
+  return (
+    <div className="process-render">
+      <div className="process-render-head">
+        <span>Retention Editing System™</span>
+        <span className="process-render-live">PROCESSING</span>
+      </div>
+      {["Attention hook", "Pacing", "Pattern interrupts", "Sound design", "Captions & motion"].map((label, i) => (
+        <div className="process-render-bar" key={label} style={{ "--bar-index": i } as CSSProperties}>
+          <span>{label}</span>
+          <i><b /></i>
+        </div>
+      ))}
+      <span className="process-pill is-end"><Check size={12} aria-hidden="true" />Export ready</span>
+    </div>
+  );
+}
+
+function FunnelStageVisual({ index }: { index: number }) {
+  if (index === 0) {
+    return (
+      <div className="funnel-chips">
+        <span>Hook A</span>
+        <span className="is-win">Hook B</span>
+        <span>Hook C</span>
+      </div>
+    );
+  }
+  if (index === 1) {
+    return (
+      <div className="funnel-chips is-formula">
+        <span>Hook</span>+<span>Pacing</span>+<span>Story</span>=<span className="is-win">Formula</span>
+      </div>
+    );
+  }
+  if (index === 2) {
+    return (
+      <div className="funnel-bars">
+        <i style={{ "--bar-index": 0 } as CSSProperties} />
+        <i style={{ "--bar-index": 1 } as CSSProperties} />
+        <i style={{ "--bar-index": 2 } as CSSProperties} />
+        <i style={{ "--bar-index": 3 } as CSSProperties} />
+      </div>
+    );
+  }
+  return <TrendingUp size={34} aria-hidden="true" />;
 }
 
 function ReferenceNumbers({ content }: { content: SiteContent }) {
