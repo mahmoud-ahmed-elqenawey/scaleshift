@@ -2542,7 +2542,7 @@ function FunnelAnnotation() {
   if (shouldReduceMotion) {
     return (
       <div className="funnel-annotation" aria-hidden="true">
-        <Image src="/after-published-annotation.png" alt="" width={309} height={286} className="funnel-annotation-image" />
+        <Image src="/after-published-annotation.svg" alt="" width={309} height={286} className="funnel-annotation-image" />
       </div>
     );
   }
@@ -2556,7 +2556,7 @@ function FunnelAnnotation() {
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.7, ease: cinematicEase }}
     >
-      <Image src="/after-published-annotation.png" alt="" width={309} height={286} className="funnel-annotation-image" />
+      <Image src="/after-published-annotation.svg" alt="" width={309} height={286} className="funnel-annotation-image" />
     </motion.div>
   );
 }
