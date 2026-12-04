@@ -2381,7 +2381,14 @@ body {
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
-.framework-publish-copy p { margin: 0.8rem 0 1.2rem; color: var(--brand-black); opacity: 0.68; line-height: 1.6; }
+.framework-publish-copy p {
+  margin: 0.8rem 0 1.2rem;
+  color: var(--brand-black);
+  opacity: 0.68;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
 
 .watch-stats-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .watch-stats-head h4 { display: flex; align-items: center; gap: 0.5rem; font-size: clamp(1.25rem, 2vw, 1.6rem); }
