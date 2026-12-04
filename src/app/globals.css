@@ -2253,14 +2253,60 @@ body {
   white-space: nowrap;
   background: rgba(0, 0, 0, 0.055);
   border-radius: 0.35rem;
+  transform-origin: 0% 50%;
 }
+[dir="rtl"] .process-clip { transform-origin: 100% 50%; }
 .process-clip.is-ghost { color: var(--brand-red); text-decoration: line-through; }
 .process-clip.is-new { color: var(--brand-white); background: var(--brand-red); }
+.framework-process.is-running .process-clip.is-ghost {
+  animation-name: process-clip-remove;
+  animation-duration: 4.5s;
+  animation-iteration-count: infinite;
+}
+.framework-process.is-running .process-clip.is-new {
+  animation-name: funnel-pulse;
+  animation-duration: 4.5s;
+  animation-delay: 0.6s;
+  animation-iteration-count: infinite;
+}
+.framework-process.is-running .process-track:nth-child(2) .process-clip {
+  animation-name: process-clip-trim;
+  animation-duration: 4.5s;
+  animation-iteration-count: infinite;
+}
+.process-track:nth-child(2) .process-clip:nth-child(1) { animation-delay: 1.2s; }
+.process-track:nth-child(2) .process-clip:nth-child(2) { animation-delay: 2s; }
+.process-track:nth-child(2) .process-clip:nth-child(3) { animation-delay: 2.8s; }
+@keyframes process-clip-remove {
+  0%, 10% { transform: scaleX(1); opacity: 1; }
+  40%, 55% { transform: scaleX(0.4); opacity: 0.55; }
+  85%, 100% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes process-clip-trim {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.8); }
+}
 .process-waveform {
+  position: relative;
   display: block;
   height: 0.9rem;
+  overflow: hidden;
   background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 5px);
   border-radius: 0.3rem;
+}
+.process-waveform::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0%;
+  width: 2px;
+  background: var(--brand-red);
+}
+.framework-process.is-running .process-waveform::after { animation: process-scrub 4.5s linear infinite; }
+@keyframes process-scrub {
+  0% { inset-inline-start: 0%; opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { inset-inline-start: calc(100% - 2px); opacity: 0; }
 }
 
 /* step 5: render */
@@ -2443,6 +2489,8 @@ body {
   .process-font-label,
   .process-style-tags li,
   .process-script p,
+  .process-clip,
+  .process-waveform::after,
   .process-render-live::before,
   .process-render-bar i b {
     animation: none !important;
