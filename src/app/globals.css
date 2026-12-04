@@ -2383,7 +2383,30 @@ body {
 .framework-publish-copy p { margin: 0.8rem 0 1.2rem; color: var(--brand-black); opacity: 0.68; line-height: 1.6; }
 
 /* growth funnel */
-.growth-funnel-wrap { margin-top: clamp(4rem, 8vw, 6.5rem); }
+.growth-funnel-wrap { position: relative; margin-top: clamp(4rem, 8vw, 6.5rem); }
+.funnel-annotation {
+  position: absolute;
+  inset-inline-start: clamp(-9rem, -9vw, -7rem);
+  top: -1.6rem;
+  width: clamp(7.5rem, 9vw, 9rem);
+  pointer-events: none;
+}
+.funnel-annotation-arrow { display: block; width: 100%; height: auto; color: var(--brand-black); }
+[dir="rtl"] .funnel-annotation-arrow { transform: scaleX(-1); }
+.funnel-annotation-text {
+  display: block;
+  margin-top: -0.9rem;
+  margin-inline-start: 0.2rem;
+  font-family: var(--font-marker), cursive;
+  font-size: clamp(1.1rem, 1.3vw, 1.35rem);
+  line-height: 1.05;
+  color: var(--brand-black);
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
+@media (max-width: 1600px) {
+  .funnel-annotation { display: none; }
+}
 .growth-funnel {
   --funnel-width-0: min(64rem, 94vw);
   --funnel-step: calc(var(--funnel-width-0) * 0.15625);

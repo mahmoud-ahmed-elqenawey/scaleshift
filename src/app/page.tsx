@@ -2427,6 +2427,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
       </div>
 
       <div className="reference-wrap growth-funnel-wrap">
+        <FunnelAnnotation label="After Published" />
         <div className="growth-funnel">
           {content.framework.funnel.stages.map((stage, index) => (
             <Reveal key={stage.title} delay={index * 0.45}>
@@ -2532,6 +2533,67 @@ function FrameworkProcessPreview({ index }: { index: number }) {
       ))}
       <span className="process-pill is-end"><Check size={12} aria-hidden="true" />Export ready</span>
     </div>
+  );
+}
+
+function FunnelAnnotation({ label }: { label: string }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return (
+      <div className="funnel-annotation" aria-hidden="true">
+        <svg className="funnel-annotation-arrow" viewBox="0 0 150 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M132 14 C 55 18, 14 92, 46 148 C 66 182, 56 206, 92 230"
+            stroke="currentColor"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <path d="M74 228 L92 230 L83 214" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="funnel-annotation-text">{label}</span>
+      </div>
+    );
+  }
+
+  const lineVariants: Variants = { hidden: { pathLength: 0 }, visible: { pathLength: 1 } };
+  const textVariants: Variants = { hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0 } };
+
+  return (
+    <motion.div
+      className="funnel-annotation"
+      aria-hidden="true"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.5 }}
+    >
+      <svg className="funnel-annotation-arrow" viewBox="0 0 150 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <motion.path
+          d="M132 14 C 55 18, 14 92, 46 148 C 66 182, 56 206, 92 230"
+          stroke="currentColor"
+          strokeWidth="4"
+          strokeLinecap="round"
+          variants={lineVariants}
+          transition={{ duration: 1.1, ease: cinematicEase }}
+        />
+        <motion.path
+          d="M74 228 L92 230 L83 214"
+          stroke="currentColor"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          variants={lineVariants}
+          transition={{ duration: 0.3, delay: 1.05, ease: cinematicEase }}
+        />
+      </svg>
+      <motion.span
+        className="funnel-annotation-text"
+        variants={textVariants}
+        transition={{ duration: 0.5, delay: 0.3, ease: cinematicEase }}
+      >
+        {label}
+      </motion.span>
+    </motion.div>
   );
 }
 
