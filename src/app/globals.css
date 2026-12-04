@@ -2396,6 +2396,18 @@ body {
 @media (max-width: 1365px) {
   .funnel-annotation { display: none; }
 }
+.funnel-like-this {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: clamp(0.5rem, 3vw, 2.5rem);
+  top: 62%;
+  width: clamp(10rem, 14vw, 15.5rem);
+  pointer-events: none;
+}
+.funnel-like-this-image { display: block; width: 100%; height: auto; }
+@media (max-width: 1365px) {
+  .funnel-like-this { display: none; }
+}
 .growth-funnel {
   --funnel-width-0: min(64rem, 94vw);
   --funnel-step: calc(var(--funnel-width-0) * 0.15625);

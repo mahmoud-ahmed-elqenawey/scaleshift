@@ -2428,6 +2428,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
 
       <div className="reference-wrap growth-funnel-wrap">
         <FunnelAnnotation />
+        <FunnelLikeThis />
         <div className="growth-funnel">
           {content.framework.funnel.stages.map((stage, index) => (
             <Reveal key={stage.title} delay={index * 0.45}>
@@ -2557,6 +2558,31 @@ function FunnelAnnotation() {
       transition={{ duration: 0.7, ease: cinematicEase }}
     >
       <Image src="/after-published-annotation.png" alt="" width={309} height={286} className="funnel-annotation-image" />
+    </motion.div>
+  );
+}
+
+function FunnelLikeThis() {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return (
+      <div className="funnel-like-this" aria-hidden="true">
+        <Image src="/funnel-like-this.png" alt="" width={900} height={352} className="funnel-like-this-image" />
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      className="funnel-like-this"
+      aria-hidden="true"
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.7, ease: cinematicEase }}
+    >
+      <Image src="/funnel-like-this.png" alt="" width={900} height={352} className="funnel-like-this-image" />
     </motion.div>
   );
 }
