@@ -2869,7 +2869,7 @@ export function HomePage({ content = englishContent }: { content?: SiteContent }
           </motion.a>
           <motion.nav
             aria-label={content.navLabel}
-            className="hidden items-center gap-5 text-sm font-medium text-white/80 xl:gap-8 lg:flex"
+            className="hidden items-center gap-5 text-[15px] font-medium text-white/80 xl:gap-8 lg:flex"
             initial={shouldReduceMotion ? false : "hidden"}
             animate={shouldReduceMotion ? undefined : "visible"}
             variants={{
@@ -2919,7 +2919,7 @@ export function HomePage({ content = englishContent }: { content?: SiteContent }
             <a href={content.alternateHref} className="language-link">
               {content.alternateLabel}
             </a>
-            <div className="hidden sm:block">
+            <div className="hidden sm:block header-cta">
               <ButtonLink href="#contact" rtl={content.isRtl}>
                 {content.hero.primaryCta}
               </ButtonLink>
