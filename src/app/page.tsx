@@ -2399,7 +2399,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
             <div className="framework-ig-card" aria-hidden="true">
               <div className="framework-ig-head">
                 <span className="framework-ig-avatar" />
-                <span dir="ltr">[@yourclient]</span>
+                <span dir="ltr">@scaleshift.uk</span>
               </div>
               <div className="framework-ig-cover">
                 <ViewportVideo src={frameworkVideos.published} className="framework-ig-video" />
