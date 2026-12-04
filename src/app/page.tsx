@@ -472,7 +472,7 @@ export const englishContent = {
         endValue: 74.8,
         times: ["0:00", "0:52", "1:44"],
       },
-      cta: "Start your project",
+      cta: "Build your attention",
     },
     funnel: {
       badge: "After Publishing",
@@ -926,7 +926,7 @@ export const arabicContent = {
         endValue: 74.8,
         times: ["0:00", "0:52", "1:44"],
       },
-      cta: "ابدأ مشروعك",
+      cta: "ابني الانتباه",
     },
     funnel: {
       badge: "بعد النشر",
