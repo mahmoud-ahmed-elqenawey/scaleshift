@@ -2550,10 +2550,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
                 style={{ "--stage-index": index } as CSSProperties}
               >
                 <span className="funnel-stage-number">{String(index + 1).padStart(2, "0")}</span>
-                <div className="funnel-stage-body">
-                  <h4>{stage.title}</h4>
-                  <p>{stage.text}</p>
-                </div>
+                <h4 className="funnel-stage-title">{stage.title}</h4>
                 <div className="funnel-stage-visual" aria-hidden="true">
                   <FunnelStageVisual index={index} />
                 </div>

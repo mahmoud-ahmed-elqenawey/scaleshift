@@ -2531,9 +2531,7 @@ body {
   border-radius: 50%;
 }
 .funnel-stage.is-final .funnel-stage-number { color: var(--brand-red); background: var(--brand-white); }
-.funnel-stage-body { flex: 1; min-width: 0; }
-.funnel-stage-body h4 { margin: 0 0 0.35rem; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 760; letter-spacing: -0.02em; }
-.funnel-stage-body p { margin: 0; font-size: 0.9rem; line-height: 1.5; opacity: 0.8; }
+.funnel-stage-title { flex: 1; min-width: 0; margin: 0; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 760; letter-spacing: -0.02em; }
 .funnel-stage-visual { flex: none; }
 .funnel-chips { display: flex; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; }
 .funnel-chips span { padding: 0.45rem 0.8rem; background: var(--brand-white); border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 999px; }
