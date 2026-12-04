@@ -2454,8 +2454,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
         <motion.div
           className={`reference-timeline framework-process${started ? " is-running" : ""}${shouldReduceMotion ? " is-reduced" : ""}`}
           onViewportEnter={() => setStarted(true)}
-          onViewportLeave={() => setStarted(false)}
-          viewport={{ amount: 0.08 }}
+          viewport={{ once: true, amount: 0.08 }}
         >
           {content.framework.process.map((step, index) => (
             <article
