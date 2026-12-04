@@ -2427,15 +2427,6 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
       </div>
 
       <div className="reference-wrap growth-funnel-wrap">
-        <ReferenceSectionHeading
-          badge={content.framework.funnel.badge}
-          title={
-            <>
-              {content.framework.funnel.headline}{" "}
-              <span className="reference-title-ink">{content.framework.funnel.highlight}</span>
-            </>
-          }
-        />
         <div className="growth-funnel">
           {content.framework.funnel.stages.map((stage, index) => (
             <Reveal key={stage.title} delay={index * 0.45}>
