@@ -1345,8 +1345,50 @@ function InstagramMark({ size = 20 }: { size?: number }) {
   );
 }
 
-function WatchTimeChart({ stats }: { stats: SiteContent["framework"]["published"]["watchStats"] }) {
-  const endTop = 100 - stats.endValue;
+const WATCH_CHART_START_PERCENT = 10;
+const WATCH_CHART_FINAL_Y = [4, 46, 57, 60, 61, 61, 60.5];
+const WATCH_CHART_X = [0, 40, 85, 150, 300, 460, 600];
+const percentToY = (percent: number) => (100 - percent) * 2.4;
+
+function WatchTimeChart({
+  stats,
+  active,
+}: {
+  stats: SiteContent["framework"]["published"]["watchStats"];
+  active: boolean;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const [progress, setProgress] = useState(shouldReduceMotion ? 1 : 0);
+
+  useEffect(() => {
+    if (shouldReduceMotion || !active) {
+      return;
+    }
+
+    let frameId = 0;
+    let start: number | null = null;
+    const duration = 1600;
+
+    const tick = (timestamp: number) => {
+      start ??= timestamp;
+      const elapsed = timestamp - start;
+      const linear = Math.min(elapsed / duration, 1);
+      setProgress(1 - Math.pow(1 - linear, 3));
+      if (linear < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [active, shouldReduceMotion]);
+
+  const effectiveProgress = shouldReduceMotion ? 1 : progress;
+  const flatY = percentToY(WATCH_CHART_START_PERCENT);
+  const y = WATCH_CHART_FINAL_Y.map((finalY) => flatY + (finalY - flatY) * effectiveProgress);
+  const linePath = `M0,${y[0]} C${WATCH_CHART_X[1]},${y[1]} ${WATCH_CHART_X[2]},${y[2]} ${WATCH_CHART_X[3]},${y[3]} C${WATCH_CHART_X[4]},${y[4]} ${WATCH_CHART_X[5]},${y[5]} ${WATCH_CHART_X[6]},${y[6]}`;
+  const currentPercent = WATCH_CHART_START_PERCENT + (stats.endValue - WATCH_CHART_START_PERCENT) * effectiveProgress;
+  const endTop = 100 - currentPercent;
 
   return (
     <div className="watch-chart" dir="ltr">
@@ -1366,23 +1408,19 @@ function WatchTimeChart({ stats }: { stats: SiteContent["framework"]["published"
           <line x1="0" y1="60" x2="600" y2="60" className="watch-chart-gridline" />
           <line x1="0" y1="120" x2="600" y2="120" className="watch-chart-gridline" />
           <line x1="0" y1="180" x2="600" y2="180" className="watch-chart-gridline" />
-          <path
-            className="watch-chart-fill"
-            d="M0,4 C40,46 85,57 150,60 C300,61 460,61 600,60.5 L600,240 L0,240 Z"
-            fill="url(#watchFill)"
-          />
+          <path className="watch-chart-fill" d={`${linePath} L600,240 L0,240 Z`} fill="url(#watchFill)" />
           <path
             className="watch-chart-line"
-            d="M0,4 C40,46 85,57 150,60 C300,61 460,61 600,60.5"
+            d={linePath}
             fill="none"
             stroke="var(--brand-red)"
             strokeWidth="5"
             strokeLinecap="round"
           />
-          <circle cx="600" cy="60.5" r="7" className="watch-chart-dot" />
+          <circle cx="600" cy={y[6]} r="7" className="watch-chart-dot" />
         </svg>
         <span className="watch-chart-end-pill" style={{ top: `${endTop}%` } as CSSProperties}>
-          {stats.endValue}%
+          {currentPercent.toFixed(1)}%
         </span>
       </div>
       <div className="watch-chart-axis">
@@ -2488,7 +2526,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
                 </span>
               </div>
               <p>{content.framework.published.watchStats.description}</p>
-              <WatchTimeChart stats={content.framework.published.watchStats} />
+              <WatchTimeChart stats={content.framework.published.watchStats} active={watchStarted} />
             </motion.div>
           </div>
         </div>
