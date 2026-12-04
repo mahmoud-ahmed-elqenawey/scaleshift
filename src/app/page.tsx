@@ -2378,7 +2378,6 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
                   <FrameworkProcessPreview index={index} />
                 </div>
                 <h3>{step.title}</h3>
-                <p>{step.text}</p>
                 {step.tags && (
                   <ul className="framework-process-tags">
                     {step.tags.map((tag) => (
