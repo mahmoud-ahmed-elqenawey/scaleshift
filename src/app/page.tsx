@@ -25,6 +25,7 @@ const frameworkVideos = {
   attention: `${r2PublicBase}/Editing%20System/001-Hook%20Attention.mp4.mp4`,
   retention: `${r2PublicBase}/Editing%20System/002-Retention%20Structure.mp4.mp4`,
   watchTime: `${r2PublicBase}/Editing%20System/003-Watch%20time.mp4.mp4`,
+  published: `${r2PublicBase}/Published/Sequence%2005_3.mp4`,
 };
 const r2ClientGroupImage = (fileName: string) =>
   `${r2PublicBase}/clients-group/${encodeURIComponent(fileName)}`;
@@ -2400,7 +2401,9 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
                 <span className="framework-ig-avatar" />
                 <span dir="ltr">[@yourclient]</span>
               </div>
-              <div className="framework-ig-cover">[Reel cover / video]</div>
+              <div className="framework-ig-cover">
+                <ViewportVideo src={frameworkVideos.published} className="framework-ig-video" />
+              </div>
               <div className="framework-ig-actions">
                 <Heart size={20} aria-hidden="true" />
                 <MessageCircle size={20} aria-hidden="true" />
