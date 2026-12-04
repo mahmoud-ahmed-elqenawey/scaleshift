@@ -8,7 +8,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { resultScreenshots } from "@/lib/result-screenshots";
 import { byOrder, fallbackHeroReels, fallbackWorkReels, toReel, type HeroReel, type HeroVideo, type VideoSection } from "@/lib/hero-videos";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Heart, Info, MessageCircle, Play, Send, Share2, User, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Heart, Info, MessageCircle, Play, Send, User, X } from "lucide-react";
 import {
   motion,
   useReducedMotion,
@@ -2504,7 +2504,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
               <div className="framework-ig-actions">
                 <Heart size={20} aria-hidden="true" />
                 <MessageCircle size={20} aria-hidden="true" />
-                <Share2 size={20} aria-hidden="true" />
+                <Send size={20} aria-hidden="true" />
               </div>
             </div>
             <motion.div
