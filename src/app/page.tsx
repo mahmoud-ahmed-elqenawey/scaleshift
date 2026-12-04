@@ -2542,16 +2542,16 @@ function FunnelAnnotation({ label }: { label: string }) {
   if (shouldReduceMotion) {
     return (
       <div className="funnel-annotation" aria-hidden="true">
-        <svg className="funnel-annotation-arrow" viewBox="0 0 150 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <span className="funnel-annotation-text">{label}</span>
+        <svg className="funnel-annotation-arrow" viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
-            d="M132 14 C 55 18, 14 92, 46 148 C 66 182, 56 206, 92 230"
+            d="M170 20 C 60 24, 16 108, 64 176 C 98 224, 72 252, 118 296"
             stroke="currentColor"
-            strokeWidth="4"
+            strokeWidth="5"
             strokeLinecap="round"
           />
-          <path d="M74 228 L92 230 L83 214" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M92 282 L118 296 L112 266" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="funnel-annotation-text">{label}</span>
       </div>
     );
   }
@@ -2567,32 +2567,32 @@ function FunnelAnnotation({ label }: { label: string }) {
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}
     >
-      <svg className="funnel-annotation-arrow" viewBox="0 0 150 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <motion.path
-          d="M132 14 C 55 18, 14 92, 46 148 C 66 182, 56 206, 92 230"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinecap="round"
-          variants={lineVariants}
-          transition={{ duration: 1.1, ease: cinematicEase }}
-        />
-        <motion.path
-          d="M74 228 L92 230 L83 214"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          variants={lineVariants}
-          transition={{ duration: 0.3, delay: 1.05, ease: cinematicEase }}
-        />
-      </svg>
       <motion.span
         className="funnel-annotation-text"
         variants={textVariants}
-        transition={{ duration: 0.5, delay: 0.3, ease: cinematicEase }}
+        transition={{ duration: 0.5, ease: cinematicEase }}
       >
         {label}
       </motion.span>
+      <svg className="funnel-annotation-arrow" viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <motion.path
+          d="M170 20 C 60 24, 16 108, 64 176 C 98 224, 72 252, 118 296"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          variants={lineVariants}
+          transition={{ duration: 1.1, delay: 0.35, ease: cinematicEase }}
+        />
+        <motion.path
+          d="M92 282 L118 296 L112 266"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          variants={lineVariants}
+          transition={{ duration: 0.3, delay: 1.4, ease: cinematicEase }}
+        />
+      </svg>
     </motion.div>
   );
 }
