@@ -2386,25 +2386,25 @@ body {
 .growth-funnel-wrap { position: relative; margin-top: clamp(4rem, 8vw, 6.5rem); }
 .funnel-annotation {
   position: absolute;
-  inset-inline-start: clamp(-9rem, -9vw, -7rem);
-  top: -1.6rem;
-  width: clamp(7.5rem, 9vw, 9rem);
+  inset-inline-start: 0;
+  top: -1.4rem;
+  width: clamp(4.5rem, 6vw, 6rem);
   pointer-events: none;
 }
 .funnel-annotation-arrow { display: block; width: 100%; height: auto; color: var(--brand-black); }
 [dir="rtl"] .funnel-annotation-arrow { transform: scaleX(-1); }
 .funnel-annotation-text {
   display: block;
-  margin-top: -0.9rem;
-  margin-inline-start: 0.2rem;
+  margin-top: -0.6rem;
+  margin-inline-start: 0.1rem;
   font-family: var(--font-marker), cursive;
-  font-size: clamp(1.1rem, 1.3vw, 1.35rem);
+  font-size: clamp(0.78rem, 0.95vw, 0.95rem);
   line-height: 1.05;
   color: var(--brand-black);
   transform: rotate(-4deg);
   white-space: nowrap;
 }
-@media (max-width: 1600px) {
+@media (max-width: 1279px) {
   .funnel-annotation { display: none; }
 }
 .growth-funnel {
