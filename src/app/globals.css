@@ -1944,13 +1944,13 @@ body {
   transform: translateY(0.75rem);
 }
 .framework-process.is-running .reference-step-content.is-process {
-  animation: framework-card-in 0.55s ease-out calc(var(--step-index) * var(--step-stagger)) forwards;
+  animation: framework-card-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--step-index) * var(--step-stagger)) forwards;
 }
 .reference-timeline.is-running .reference-step-fill {
-  animation: framework-connect 0.5s ease-in-out calc(var(--step-index) * var(--step-stagger) + 0.3s) forwards;
+  animation: framework-connect 0.45s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--step-index) * var(--step-stagger) + 0.1s) forwards;
 }
 .reference-timeline.is-running .reference-step-arrow {
-  animation: framework-arrow 0.5s ease-in-out calc(var(--step-index) * var(--step-stagger) + 0.3s) forwards;
+  animation: framework-arrow 0.5s ease-in-out calc(var(--step-index) * var(--step-stagger) + 0.1s) forwards;
 }
 @keyframes framework-number-pop {
   from { opacity: 0; transform: scale(0.5); }
@@ -2036,7 +2036,7 @@ body {
 .framework-process.reference-timeline {
   --step-gap: clamp(1rem, 1.7vw, 1.4rem);
   --row-width: min(97vw, 100rem);
-  --step-stagger: 0.85s;
+  --step-stagger: 0.16s;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   width: var(--row-width);
   max-width: none;

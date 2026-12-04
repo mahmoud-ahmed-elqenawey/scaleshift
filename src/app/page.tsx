@@ -1195,11 +1195,13 @@ function Reveal({
   className,
   delay = 0,
   amount = 0.3,
+  duration = 0.72,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   amount?: number;
+  duration?: number;
 }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -1213,7 +1215,7 @@ function Reveal({
       initial={sectionReveal.initial}
       whileInView={sectionReveal.whileInView}
       viewport={{ once: true, amount }}
-      transition={{ duration: 0.72, delay, ease: cinematicEase }}
+      transition={{ duration, delay, ease: cinematicEase }}
     >
       {children}
     </motion.div>
@@ -2543,7 +2545,7 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
         <FunnelLikeThis />
         <div className="growth-funnel">
           {content.framework.funnel.stages.map((stage, index) => (
-            <Reveal key={stage.title} delay={index * 0.45}>
+            <Reveal key={stage.title} delay={index * 0.12} duration={0.5}>
               <article
                 className={`funnel-stage${index === content.framework.funnel.stages.length - 1 ? " is-final" : ""}`}
                 style={{ "--stage-index": index } as CSSProperties}
