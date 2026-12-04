@@ -2358,16 +2358,11 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 20rem) minmax(0, 26rem);
   gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: stretch;
+  align-items: center;
   margin-top: 0.5rem;
 }
-.watch-stats {
-  display: flex;
-  flex-direction: column;
-}
 .watch-stats > a {
-  margin-top: auto;
-  align-self: flex-start;
+  margin-top: 3rem;
 }
 .framework-ig-card {
   overflow: hidden;
