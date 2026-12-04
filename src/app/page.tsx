@@ -472,6 +472,7 @@ export const englishContent = {
         endValue: 74.8,
         times: ["0:00", "0:52", "1:44"],
       },
+      cta: "Start your project",
     },
     funnel: {
       badge: "After Publishing",
@@ -925,6 +926,7 @@ export const arabicContent = {
         endValue: 74.8,
         times: ["0:00", "0:52", "1:44"],
       },
+      cta: "ابدأ مشروعك",
     },
     funnel: {
       badge: "بعد النشر",
@@ -2527,6 +2529,9 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
               </div>
               <p>{content.framework.published.watchStats.description}</p>
               <WatchTimeChart stats={content.framework.published.watchStats} active={watchStarted} />
+              <ButtonLink href="#contact" rtl={content.isRtl}>
+                {content.framework.published.cta}
+              </ButtonLink>
             </motion.div>
           </div>
         </div>
