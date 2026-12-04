@@ -464,7 +464,7 @@ export const englishContent = {
     ],
     published: {
       title: "Published on Social Media",
-      ctaHeadline: "High retention. Longer watch time.",
+      ctaHeadline: ["High retention", "Longer watch time"],
       ctaText:
         "Videos that pull viewers into the story and keep them there, because every stage before the post was built for it.",
       ctaButton: "Start your project",
@@ -914,7 +914,7 @@ export const arabicContent = {
     ],
     published: {
       title: "النشر على السوشيال ميديا",
-      ctaHeadline: "احتفاظ أعلى. وقت مشاهدة أطول.",
+      ctaHeadline: ["احتفاظ أعلى", "وقت مشاهدة أطول"],
       ctaText:
         "فيديوهات بتشد المشاهد جوه القصة وتخليه يفضل متابع، لأن كل مرحلة قبل النشر كانت متظبطة عشان كده.",
       ctaButton: "ابدأ مشروعك",
@@ -2408,7 +2408,14 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
               </div>
             </div>
             <div className="framework-publish-copy">
-              <h4>{content.framework.published.ctaHeadline}</h4>
+              <h4 className="framework-publish-headline">
+                {content.framework.published.ctaHeadline.map((line) => (
+                  <span key={line} className="framework-publish-headline-item">
+                    <Check size={20} aria-hidden="true" />
+                    {line}
+                  </span>
+                ))}
+              </h4>
               <p>{content.framework.published.ctaText}</p>
               <ButtonLink href="#contact" rtl={content.isRtl}>
                 {content.framework.published.ctaButton}

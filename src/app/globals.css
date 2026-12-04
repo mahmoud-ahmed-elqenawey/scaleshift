@@ -2381,6 +2381,9 @@ body {
   letter-spacing: -0.03em;
 }
 .framework-publish-copy p { margin: 0.8rem 0 1.2rem; color: var(--brand-black); opacity: 0.68; line-height: 1.6; }
+.framework-publish-headline { display: flex; flex-direction: column; gap: 0.3rem; }
+.framework-publish-headline-item { display: flex; align-items: center; gap: 0.5rem; }
+.framework-publish-headline-item svg { flex-shrink: 0; color: var(--brand-red); }
 
 /* growth funnel */
 .growth-funnel-wrap { position: relative; margin-top: clamp(4rem, 8vw, 6.5rem); }
