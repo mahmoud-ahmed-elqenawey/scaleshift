@@ -1368,12 +1368,12 @@ function WatchTimeChart({ stats }: { stats: SiteContent["framework"]["published"
           <line x1="0" y1="180" x2="600" y2="180" className="watch-chart-gridline" />
           <path
             className="watch-chart-fill"
-            d="M0,4 C60,70 120,95 200,105 C320,118 460,108 600,60.5 L600,240 L0,240 Z"
+            d="M0,4 C40,46 85,57 150,60 C300,61 460,61 600,60.5 L600,240 L0,240 Z"
             fill="url(#watchFill)"
           />
           <path
             className="watch-chart-line"
-            d="M0,4 C60,70 120,95 200,105 C320,118 460,108 600,60.5"
+            d="M0,4 C40,46 85,57 150,60 C300,61 460,61 600,60.5"
             fill="none"
             stroke="var(--brand-red)"
             strokeWidth="5"

@@ -2421,16 +2421,28 @@ body {
 .watch-chart-dot { fill: var(--brand-white); stroke: var(--brand-red); stroke-width: 4; }
 .watch-chart-end-pill {
   position: absolute;
-  right: -0.3rem;
-  padding: 0.3rem 0.6rem;
+  left: 100%;
+  padding: 0.4rem 0.7rem;
   color: var(--brand-white);
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
   white-space: nowrap;
   background: var(--brand-red);
-  border-radius: 999px;
+  border-radius: 0.6rem;
   box-shadow: 0 8px 18px rgba(237, 15, 36, 0.35);
-  transform: translate(50%, -50%);
+  transform: translate(-50%, calc(-100% - 0.85rem));
+}
+.watch-chart-end-pill::after {
+  content: "";
+  position: absolute;
+  bottom: -0.35rem;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 0.45rem solid var(--brand-red);
+  border-right: 0.4rem solid transparent;
+  border-left: 0.4rem solid transparent;
+  transform: translateX(-50%);
 }
 .watch-chart-axis {
   display: flex;
