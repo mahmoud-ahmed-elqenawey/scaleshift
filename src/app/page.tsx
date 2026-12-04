@@ -445,7 +445,7 @@ export const englishContent = {
         text: "Your brand, offer, audience and the goal of the video.",
       },
       {
-        title: "Building a Personal Visual Identity",
+        title: "Personal Visual Identity",
         text: "Your colors, fonts and editing style, so every video looks like you.",
       },
       {
