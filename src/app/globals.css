@@ -2361,8 +2361,10 @@ body {
   align-items: center;
   margin-top: 0.5rem;
 }
-.watch-stats > a {
-  margin-top: 3rem;
+.watch-stats-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 4.5rem;
 }
 .framework-ig-card {
   overflow: hidden;

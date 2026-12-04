@@ -2529,9 +2529,11 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
               </div>
               <p>{content.framework.published.watchStats.description}</p>
               <WatchTimeChart stats={content.framework.published.watchStats} active={watchStarted} />
-              <ButtonLink href="#contact" rtl={content.isRtl}>
-                {content.framework.published.cta}
-              </ButtonLink>
+              <div className="watch-stats-cta">
+                <ButtonLink href="#contact" rtl={content.isRtl}>
+                  {content.framework.published.cta}
+                </ButtonLink>
+              </div>
             </motion.div>
           </div>
         </div>
