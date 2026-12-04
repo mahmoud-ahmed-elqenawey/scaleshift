@@ -8,7 +8,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { ContactForm } from "@/components/contact-form";
 import { resultScreenshots } from "@/lib/result-screenshots";
 import { byOrder, fallbackHeroReels, fallbackWorkReels, toReel, type HeroReel, type HeroVideo, type VideoSection } from "@/lib/hero-videos";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Heart, MessageCircle, Play, Send, Share2, User, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Eye, Heart, Info, MessageCircle, Play, Send, Share2, User, X } from "lucide-react";
 import {
   motion,
   useReducedMotion,
@@ -465,10 +465,13 @@ export const englishContent = {
     ],
     published: {
       title: "Published on Social Media",
-      ctaHeadline: ["High retention", "Longer watch time"],
-      ctaText:
-        "Videos that pull viewers into the story and keep them there, because every stage before the post was built for it.",
-      ctaButton: "Start your project",
+      watchStats: {
+        label: "Time watching",
+        description: "Percentage of your video that people watched on average.",
+        increase: 28.6,
+        endValue: 74.8,
+        times: ["0:00", "0:52", "1:44"],
+      },
     },
     funnel: {
       badge: "After Publishing",
@@ -915,10 +918,13 @@ export const arabicContent = {
     ],
     published: {
       title: "النشر على السوشيال ميديا",
-      ctaHeadline: ["احتفاظ أعلى", "وقت مشاهدة أطول"],
-      ctaText:
-        "فيديوهات بتشد المشاهد جوه القصة وتخليه يفضل متابع، لأن كل مرحلة قبل النشر كانت متظبطة عشان كده.",
-      ctaButton: "ابدأ مشروعك",
+      watchStats: {
+        label: "وقت المشاهدة",
+        description: "نسبة الفيديو اللي الناس شافوها في المتوسط.",
+        increase: 28.6,
+        endValue: 74.8,
+        times: ["0:00", "0:52", "1:44"],
+      },
     },
     funnel: {
       badge: "بعد النشر",
@@ -1336,6 +1342,55 @@ function InstagramMark({ size = 20 }: { size?: number }) {
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
     </svg>
+  );
+}
+
+function WatchTimeChart({ stats }: { stats: SiteContent["framework"]["published"]["watchStats"] }) {
+  const endTop = 100 - stats.endValue;
+
+  return (
+    <div className="watch-chart" dir="ltr">
+      <div className="watch-chart-grid">
+        {[100, 75, 50, 25, 0].map((value) => (
+          <span key={value}>{value}%</span>
+        ))}
+      </div>
+      <div className="watch-chart-plot">
+        <svg viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="watchFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--brand-red)" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="var(--brand-red)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="60" x2="600" y2="60" className="watch-chart-gridline" />
+          <line x1="0" y1="120" x2="600" y2="120" className="watch-chart-gridline" />
+          <line x1="0" y1="180" x2="600" y2="180" className="watch-chart-gridline" />
+          <path
+            className="watch-chart-fill"
+            d="M0,4 C60,70 120,95 200,105 C320,118 460,108 600,60.5 L600,240 L0,240 Z"
+            fill="url(#watchFill)"
+          />
+          <path
+            className="watch-chart-line"
+            d="M0,4 C60,70 120,95 200,105 C320,118 460,108 600,60.5"
+            fill="none"
+            stroke="var(--brand-red)"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <circle cx="600" cy="60.5" r="7" className="watch-chart-dot" />
+        </svg>
+        <span className="watch-chart-end-pill" style={{ top: `${endTop}%` } as CSSProperties}>
+          {stats.endValue}%
+        </span>
+      </div>
+      <div className="watch-chart-axis">
+        {stats.times.map((time) => (
+          <span key={time}>{time}</span>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -2339,6 +2394,7 @@ function ReferenceTrust({ content }: { content: SiteContent }) {
 function ReferenceFramework({ content }: { content: SiteContent }) {
   const shouldReduceMotion = useReducedMotion();
   const [started, setStarted] = useState(false);
+  const [watchStarted, setWatchStarted] = useState(false);
 
   return (
     <ReferenceBand id="framework" tone="light">
@@ -2410,20 +2466,30 @@ function ReferenceFramework({ content }: { content: SiteContent }) {
                 <Share2 size={20} aria-hidden="true" />
               </div>
             </div>
-            <div className="framework-publish-copy">
-              <h4 className="framework-publish-headline">
-                {content.framework.published.ctaHeadline.map((line) => (
-                  <span key={line} className="framework-publish-headline-item">
-                    <Check size={20} aria-hidden="true" />
-                    {line}
-                  </span>
-                ))}
-              </h4>
-              <p>{content.framework.published.ctaText}</p>
-              <ButtonLink href="#contact" rtl={content.isRtl}>
-                {content.framework.published.ctaButton}
-              </ButtonLink>
-            </div>
+            <motion.div
+              className="framework-publish-copy watch-stats"
+              onViewportEnter={() => setWatchStarted(true)}
+              viewport={{ once: true, amount: 0.5 }}
+            >
+              <div className="watch-stats-head">
+                <h4>
+                  {content.framework.published.watchStats.label}
+                  <Info size={16} aria-hidden="true" />
+                </h4>
+                <span className="watch-stats-badge" dir="ltr">
+                  <ArrowUp size={14} aria-hidden="true" />+
+                  <AnimatedCounter
+                    value={content.framework.published.watchStats.increase}
+                    decimals={1}
+                    active={watchStarted}
+                    duration={1400}
+                  />
+                  %
+                </span>
+              </div>
+              <p>{content.framework.published.watchStats.description}</p>
+              <WatchTimeChart stats={content.framework.published.watchStats} />
+            </motion.div>
           </div>
         </div>
       </div>

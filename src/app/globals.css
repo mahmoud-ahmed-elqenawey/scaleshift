@@ -2382,9 +2382,66 @@ body {
   letter-spacing: -0.03em;
 }
 .framework-publish-copy p { margin: 0.8rem 0 1.2rem; color: var(--brand-black); opacity: 0.68; line-height: 1.6; }
-.framework-publish-headline { display: flex; flex-direction: column; gap: 0.3rem; }
-.framework-publish-headline-item { display: flex; align-items: center; gap: 0.5rem; }
-.framework-publish-headline-item svg { flex-shrink: 0; color: var(--brand-red); }
+
+.watch-stats-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.watch-stats-head h4 { display: flex; align-items: center; gap: 0.5rem; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.watch-stats-head h4 svg { color: rgba(0, 0, 0, 0.35); }
+.watch-stats-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.4rem 0.8rem;
+  color: #15803d;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: #dcfce7;
+  border-radius: 999px;
+}
+.watch-chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.65rem;
+  margin-top: 1.6rem;
+}
+.watch-chart-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: 1;
+  grid-row: 1;
+  padding-block: 0.1rem;
+  color: rgba(0, 0, 0, 0.4);
+  font-size: 0.75rem;
+}
+.watch-chart-plot { position: relative; grid-column: 2; grid-row: 1; margin-inline-end: 3rem; aspect-ratio: 600 / 240; }
+.watch-chart-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.watch-chart-gridline { stroke: rgba(0, 0, 0, 0.08); stroke-width: 1; }
+.watch-chart-line { filter: drop-shadow(0 6px 10px rgba(237, 15, 36, 0.25)); }
+.watch-chart-dot { fill: var(--brand-white); stroke: var(--brand-red); stroke-width: 4; }
+.watch-chart-end-pill {
+  position: absolute;
+  right: -0.3rem;
+  padding: 0.3rem 0.6rem;
+  color: var(--brand-white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--brand-red);
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(237, 15, 36, 0.35);
+  transform: translate(50%, -50%);
+}
+.watch-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0.5rem;
+  margin-inline-end: 3rem;
+  color: rgba(0, 0, 0, 0.4);
+  font-size: 0.75rem;
+}
 
 /* growth funnel */
 .growth-funnel-wrap { position: relative; margin-top: clamp(4rem, 8vw, 6.5rem); }
